@@ -70,7 +70,7 @@ Each release typically includes these variants:
 | Package | Architecture | Use case |
 |---|---|---|
 | `chr.x86_64.qemu.<ver>.utm.zip` | x86_64 | Standard CHR — simplest, fastest on Intel/AMD |
-| `chr.aarch64.qemu.<ver>.utm.zip` | aarch64 | ARM64 CHR — KVM on ARM Linux servers; TCG on Apple Silicon ([why](#hvf-on-apple-silicon)) |
+| `chr.aarch64.qemu.<ver>.utm.zip` | aarch64 | ARM64 CHR — KVM on ARM Linux hosts whose CPU runs 32-bit ARM userspace, otherwise TCG; always TCG on Apple Silicon ([why](#hvf-on-apple-silicon)) |
 | `rose.chr.x86_64.qemu.<ver>.utm.zip` | x86_64 | CHR + 4×10 GB extra disks for ROSE / disk testing |
 | `rose.chr.aarch64.qemu.<ver>.utm.zip` | aarch64 | ARM64 variant with extra disks |
 
@@ -620,7 +620,7 @@ In foreground mode, press `Ctrl-A` then `C` to toggle between the serial console
 - **Machine type:** `virt`
 - **Firmware:** EDK2 UEFI — `qemu.sh` searches standard paths automatically (`/opt/homebrew/share/qemu/`, `/usr/local/share/qemu/`, `/usr/share/AAVMF/`)
 - **Disk:** Explicit `virtio-blk-pci` device in `qemu.cfg` (the `if=virtio` shorthand maps to VirtIO-MMIO on `virt`, which RouterOS lacks a driver for — see [QEMU VirtIO docs](https://www.qemu.org/docs/master/system/devices/virtio-net.html))
-- **Boot time:** ~10–20s with KVM/HVF, ~20–30s with TCG
+- **Boot time:** ~10–20s with KVM, ~20–30s with TCG.  HVF cannot boot it — [TCG is used on Apple Silicon](#hvf-on-apple-silicon)
 - **Cross-arch:** aarch64 CHR boots on x86_64 hosts via TCG in ~20s — including macOS Intel
 
 > [!NOTE]

@@ -44,7 +44,7 @@ Every path leads to either "boot works, check fails" or "disk not found, nothing
 - Routing, firewall rules, and all RouterOS features work
 - You can manage it via WinBox, SSH, and the API
 
-`check-installation` is a MikroTik-specific integrity/licensing check that confirms the system image is running on genuine hardware. For CHR (Cloud Hosted Router), it's conceptually a license-validation step. In a QEMU environment, it will always fail for ARM64 — this is a known limitation of running RouterOS CHR ARM64 outside of real MikroTik hardware or UTM/Apple Virtualization on macOS (which provides the right virtual hardware profile).
+`check-installation` is a MikroTik-specific integrity/licensing check that confirms the system image is running on genuine hardware. For CHR (Cloud Hosted Router), it's conceptually a license-validation step. In a QEMU environment, it will always fail for ARM64 — this is a known limitation of running RouterOS CHR ARM64 outside of real MikroTik hardware.  (An earlier version of this report also named UTM/Apple Virtualization on macOS; current ARM64 CHR images do not boot there at all — see [#13](https://github.com/tikoci/mikropkl/issues/13).)
 
 **x86_64 CHR does not have this problem** — the x86_64 checker binary always succeeds regardless of hardware state (it has a built-in `/bin/milo` fallback). This is a design difference between the x86 and ARM firmware binaries at the MikroTik level, not a difference in QEMU's ACPI vs DTB support.
 
