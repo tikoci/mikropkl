@@ -108,7 +108,8 @@ done
 | Accelerator | Platform | Expected time |
 |---|---|---|
 | KVM | Linux (native arch) | ~10s |
-| HVF | macOS bare-metal Apple Silicon | ~10s |
+| HVF | macOS Intel (x86_64 CHR) | ~10s |
+| — | macOS Apple Silicon: no HVF for CHR — aarch64 CHR needs AArch32, so `qemu.sh` uses TCG; x86_64 CHR is not viable | TCG, ~20–60s |
 | TCG | Any (cross-arch or software emulation) | 20–60s |
 | TCG aarch64 on x86_64 | Cross-arch | ~20s |
 | TCG macOS GitHub runner | GitHub Actions `macos-15` | ~45s |
@@ -156,7 +157,7 @@ The machine name comes from the `.utm` directory basename without the `.utm` suf
 | `chr.x86_64.qemu.<ver>.utm` | x86_64 | SeaBIOS | No | Fastest on Intel/AMD Linux (KVM) |
 | `chr.aarch64.qemu.<ver>.utm` | aarch64 | UEFI (EDK2) | No | **Use this for restraml** — more packages |
 | `chr.x86_64.apple.<ver>.utm` | x86_64 | UEFI (OVMF) | No | fat-chr image; also has qemu.sh |
-| `chr.aarch64.apple.<ver>.utm` | aarch64 | UEFI (EDK2) | No | Same image as qemu, Apple VZ plist |
+| `chr.aarch64.apple.<ver>.utm` | aarch64 | Apple built-in UEFI (UTM); EDK2 (`qemu.sh`) | No | Same image as qemu. Current CHR images do not boot under Apple VZ ([#13](https://github.com/tikoci/mikropkl/issues/13)); its `qemu.sh` boots under TCG |
 | `rose.chr.x86_64.qemu.<ver>.utm` | x86_64 | SeaBIOS | 4×10 GB | ROSE/multi-disk testing |
 | `rose.chr.aarch64.qemu.<ver>.utm` | aarch64 | UEFI | 4×10 GB | ARM64 + ROSE disks |
 

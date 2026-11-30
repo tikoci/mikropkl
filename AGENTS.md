@@ -40,7 +40,8 @@ tikoci/fat-chr      ─→  chr-efi.img            (x86_64, reformatted FAT16 EF
 - QEMU x86_64 → standard `chr-<ver>.img` + SeaBIOS (simplest, fastest)
 - QEMU aarch64 → standard `chr-<ver>-arm64.img` + EDK2 UEFI pflash
 - Apple VZ x86_64 → `chr-efi.img` from fat-chr (needs proper FAT EFI partition)
-- Apple VZ aarch64 → [untested] standard ARM64 image (already FAT16)
+- Apple VZ aarch64 → standard ARM64 image (already FAT16) — **does not boot**: its AArch32
+  `/init` cannot run on Apple Silicon ([#13](https://github.com/tikoci/mikropkl/issues/13); see [the AArch32 fallback](#aarch64-chr-falls-back-to-tcg-on-all-apple-silicon))
 
 ## VirtIO Deep Dive
 

@@ -32,7 +32,7 @@ Open a package from the [CHR Images](https://tikoci.github.io/chr-images.html) p
 
 > Alternatives: [UTM.dmg from GitHub](https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg) (free, unsigned) or [Mac App Store](https://apps.apple.com/us/app/utm-virtual-machines/id1538878817?mt=12) (sandbox mode).  All editions run CHR identically.
 
-UTM supports two backends: **QEMU** (cross-architecture emulation, USB pass-through, wider networking) and **Apple Virtualization** (faster startup, native performance, macOS-only). _`*.apple.*` packages use EFI on X86, needed Apple's Virtualization.framework, but work under Linux and QEMU using EFI boot there too. `*.qemu.*` packages always use SeaBIOS and standard RouterOS image._
+UTM supports two backends: **QEMU** (cross-architecture emulation, USB pass-through, wider networking) and **Apple Virtualization** (faster startup, native performance, macOS-only; in practice only `chr.x86_64.apple` on Intel Macs — `chr.aarch64.apple` does not boot on Apple Silicon, see [#13](https://github.com/tikoci/mikropkl/issues/13)). _`*.apple.*` packages use EFI (the fat-chr image on x86_64), as Apple's Virtualization.framework requires, and their `qemu.sh` boots the same way under QEMU on macOS or Linux. `*.qemu.*` packages use the standard MikroTik images: SeaBIOS on x86_64, EDK2 UEFI on aarch64._
 
 Default credentials: **admin** with an empty password.  All bundles default to **Shared** networking (NAT) with RouterOS on `192.168.64.0/24`.
 
@@ -54,7 +54,7 @@ cd chr.x86_64.qemu.7.22.utm
 ./qemu.sh
 ```
 
-`qemu.sh` auto-detects KVM, HVF, or TCG — no manual accelerator config needed.
+`qemu.sh` auto-detects KVM, HVF, or TCG — no manual accelerator config needed, with one exception: on an ARM Linux host whose CPU cannot run 32-bit ARM userspace, `qemu.sh` still picks KVM and CHR cannot boot, so run `QEMU_ACCEL=tcg ./qemu.sh` ([details](Files/QEMU.md#hvf-on-apple-silicon)).
 
 > [!TIP]
 > **Full QEMU details** — platform setup, networking (port forwarding, vmnet on macOS, bridge/tap on Linux), disk snapshots, multi-instance setups — are in the [QEMU Guide](Files/QEMU.md).

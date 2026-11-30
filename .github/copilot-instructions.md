@@ -10,8 +10,8 @@
 
 - **Declarative configuration**: `pkl` manifests in `/Manifests` define machines.  `make` builds them to `/Machines`.  The `Makefile` is the source of truth for building.
 - **Two boot tracks** for CHR:
-  - **SeaBIOS track** (`*.qemu.*`): Standard MikroTik x86 image with proprietary boot sector.  QEMU loads via SeaBIOS chain-load.  Simplest and fastest.
-  - **EFI/VirtIO track** (`*.apple.*`): Repackaged FAT16 EFI image (from `tikoci/fat-chr` for x86, standard for aarch64).  Uses UEFI firmware (OVMF or EDK2).  Required for Apple Virtualization.framework.  The QEMU versions of `*.apple.*` bundles mirror the same pure-VirtIO scheme that Virtualization.framework uses.
+  - **Standard track** (`*.qemu.*`): Standard MikroTik images.  x86_64 uses SeaBIOS chain-load of the proprietary boot sector; aarch64 uses EDK2 UEFI.  Simplest and fastest.
+  - **EFI/VirtIO track** (`*.apple.*`): Repackaged FAT16 EFI image (from `tikoci/fat-chr` for x86, standard for aarch64).  Uses UEFI firmware (OVMF or EDK2).  Required for Apple Virtualization.framework, which boots only `chr.x86_64.apple` on Intel Macs: current ARM64 CHR images need AArch32, which Apple Silicon lacks ([#13](https://github.com/tikoci/mikropkl/issues/13)).  The QEMU versions of `*.apple.*` bundles mirror the same pure-VirtIO scheme that Virtualization.framework uses.
 - **UTM-first, QEMU second**: UTM is the primary user experience on macOS.  QEMU scripts make the same bundles work on Linux and in CI.  A future CLI tool may manage QEMU-based instances from `~/.mikropkl/` or `~/.local/`.
 - **Platforms**: macOS and Linux.  Windows/WSL is not a focus — we won't document setup steps, but won't reject bug reports either.
 

@@ -1,6 +1,6 @@
 # RouterOS CHR on UTM
 
-[UTM](https://mac.getutm.app) is an open-source virtualisation app for macOS built on top of Apple's Virtualization.framework and QEMU.  Every CHR package from [mikropkl](https://github.com/tikoci/mikropkl/releases) is a ready-to-run UTM bundle — no image wrangling, no manual firmware setup, no QEMU flags to figure out.  Download a ZIP, open it in Finder, and you have a running RouterOS instance in under 30 seconds.
+[UTM](https://mac.getutm.app) is an open-source virtualisation app for macOS built on top of Apple's Virtualization.framework and QEMU.  Every CHR package from [mikropkl](https://github.com/tikoci/mikropkl/releases) is a UTM bundle — no image wrangling, no manual firmware setup, no QEMU flags to figure out.  Pick the package that runs on your Mac ([Package Variants at a Glance](#package-variants-at-a-glance)), open the ZIP in Finder, and RouterOS boots — in seconds with hardware acceleration, under a minute with emulation.
 
 > [!NOTE]
 > **No UTM?**  Every bundle also ships with `qemu.sh` + `qemu.cfg` for running directly under QEMU on macOS or Linux.  See [QEMU.md](QEMU.md) for that path.
@@ -9,7 +9,7 @@
 
 ## Installing UTM
 
-Install UTM once — it runs all packages.
+Install UTM once — it opens every package, though not every package boots on every Mac (see [Package Variants at a Glance](#package-variants-at-a-glance)).
 
 ```sh
 brew install --cask utm
@@ -61,13 +61,16 @@ Each release publishes several packages.  Pick the right one for your Mac and us
 | `chr.x86_64.qemu` | QEMU + SeaBIOS | Intel/AMD | Widest compatibility; USB device pass-through |
 | `chr.x86_64.apple` | Apple VZ + UEFI | Intel Mac | Faster startup; no USB |
 | `chr.aarch64.qemu` | QEMU + EDK2 UEFI | ARM64 cross-arch | Runs on any Mac; useful for testing aarch64 images |
-| `chr.aarch64.apple` | Apple VZ + UEFI | Apple Silicon native | Best performance on M-series |
+| `chr.aarch64.apple` | Apple VZ + UEFI | aarch64 | **Does not boot** on Apple Silicon — see below |
 | `rose.chr.x86_64.qemu` | QEMU + SeaBIOS | Intel/AMD | + 4 × 10 GB blank disks for ROSE / disk feature testing |
 | `rose.chr.aarch64.qemu` | QEMU + EDK2 | ARM64 | + 4 × 10 GB blank disks |
 
-**Apple Silicon Macs** can run any package.  The `aarch64.apple` variant is fastest — it uses Apple's native hypervisor.  The `x86_64` packages run under QEMU's TCG emulation (slower, but useful for cross-architecture testing).
+**Apple Silicon Macs** run the `aarch64.qemu` packages (`chr` and `rose.chr`), under QEMU's TCG emulation.  The `x86_64.qemu` packages are not viable there — x86 firmware's I/O-port probing makes TCG on an ARM64 host prohibitively slow (see [QEMU.md](QEMU.md#aarch64)).  Neither Apple package works: Apple VZ cannot run x86_64 guests on Apple Silicon, and `chr.aarch64.apple` does not boot (next paragraph).
 
-**Intel Macs** run `x86_64` variants natively.  `aarch64` packages run under TCG emulation.
+> [!WARNING]
+> **`chr.aarch64.apple` does not boot.**  ARM64 CHR images run a 32-bit ARM (AArch32) `/init` and mostly 32-bit userspace, and Apple Silicon has no AArch32 support.  Hardware virtualization — Apple VZ, or QEMU with HVF — cannot run that code, so current CHR images never get past their first program (the panic was captured under QEMU with HVF).  Under UTM's Apple backend the reported symptom is a blank console; why nothing is printed there is unconfirmed.  TCG emulation can, which is why `chr.aarch64.qemu` works.  The package is still built in case a future CHR ships a fully 64-bit boot path.  See [#13](https://github.com/tikoci/mikropkl/issues/13) and the [root cause](https://github.com/tikoci/quickchr/blob/main/docs/m4-hvf-arm64-investigation.md#root-cause-chain).
+
+**Intel Macs** run `x86_64` variants natively.  `aarch64.qemu` packages run under TCG emulation.
 
 ### QEMU vs Apple Virtualization
 
