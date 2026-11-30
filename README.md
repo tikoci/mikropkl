@@ -54,7 +54,7 @@ cd chr.x86_64.qemu.7.22.utm
 ./qemu.sh
 ```
 
-`qemu.sh` auto-detects KVM, HVF, or TCG — no manual accelerator config needed.
+`qemu.sh` auto-detects KVM, HVF, or TCG — no manual accelerator config needed, with one exception: on an ARM Linux host whose CPU cannot run 32-bit ARM userspace, `qemu.sh` still picks KVM and CHR cannot boot, so run `QEMU_ACCEL=tcg ./qemu.sh` ([details](Files/QEMU.md#hvf-on-apple-silicon)).
 
 > [!TIP]
 > **Full QEMU details** — platform setup, networking (port forwarding, vmnet on macOS, bridge/tap on Linux), disk snapshots, multi-instance setups — are in the [QEMU Guide](Files/QEMU.md).
