@@ -141,7 +141,7 @@ backend name in the manifest (`*.qemu.*` vs `*.apple.*`) determines the **boot t
 | `chr.x86_64.qemu` | QEMU | x86_64 | SeaBIOS | VirtIO | `if=virtio` (virtio-blk-pci on q35) | MikroTik |
 | `chr.aarch64.qemu` | QEMU | aarch64 | UEFI (EDK2) | NVMe (plist) | **virtio-blk-pci** (NOT NVMe) | MikroTik |
 | `chr.x86_64.apple` | Apple VZ | x86_64 | Built-in UEFI | NVMe | NVMe (actual) | tikoci/fat-chr |
-| `chr.aarch64.apple` | Apple VZ | aarch64 | Built-in UEFI | VirtIO | VirtIO (actual) | MikroTik |
+| `chr.aarch64.apple` | Apple VZ | aarch64 | Built-in UEFI | VirtIO | VirtIO (actual) | MikroTik — **does not boot** (AArch32 `/init`, [#13](https://github.com/tikoci/mikropkl/issues/13)) |
 | `rose.chr.x86_64.qemu` | QEMU | x86_64 | SeaBIOS | VirtIO | same + qcow2 additional disks | MikroTik |
 | `rose.chr.aarch64.qemu` | QEMU | aarch64 | UEFI (EDK2) | NVMe (plist) | **virtio-blk-pci** | MikroTik |
 

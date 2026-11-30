@@ -70,7 +70,7 @@ Each release typically includes these variants:
 | Package | Architecture | Use case |
 |---|---|---|
 | `chr.x86_64.qemu.<ver>.utm.zip` | x86_64 | Standard CHR — simplest, fastest on Intel/AMD |
-| `chr.aarch64.qemu.<ver>.utm.zip` | aarch64 | ARM64 CHR — native on Apple Silicon / ARM servers |
+| `chr.aarch64.qemu.<ver>.utm.zip` | aarch64 | ARM64 CHR — KVM on ARM Linux servers; TCG on Apple Silicon ([why](#hvf-on-apple-silicon)) |
 | `rose.chr.x86_64.qemu.<ver>.utm.zip` | x86_64 | CHR + 4×10 GB extra disks for ROSE / disk testing |
 | `rose.chr.aarch64.qemu.<ver>.utm.zip` | aarch64 | ARM64 variant with extra disks |
 

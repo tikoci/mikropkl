@@ -156,7 +156,7 @@ The machine name comes from the `.utm` directory basename without the `.utm` suf
 | `chr.x86_64.qemu.<ver>.utm` | x86_64 | SeaBIOS | No | Fastest on Intel/AMD Linux (KVM) |
 | `chr.aarch64.qemu.<ver>.utm` | aarch64 | UEFI (EDK2) | No | **Use this for restraml** — more packages |
 | `chr.x86_64.apple.<ver>.utm` | x86_64 | UEFI (OVMF) | No | fat-chr image; also has qemu.sh |
-| `chr.aarch64.apple.<ver>.utm` | aarch64 | UEFI (EDK2) | No | Same image as qemu, Apple VZ plist |
+| `chr.aarch64.apple.<ver>.utm` | aarch64 | UEFI (EDK2) | No | Same image as qemu, Apple VZ plist; never boots under Apple VZ ([#13](https://github.com/tikoci/mikropkl/issues/13)) |
 | `rose.chr.x86_64.qemu.<ver>.utm` | x86_64 | SeaBIOS | 4×10 GB | ROSE/multi-disk testing |
 | `rose.chr.aarch64.qemu.<ver>.utm` | aarch64 | UEFI | 4×10 GB | ARM64 + ROSE disks |
 
