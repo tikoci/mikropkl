@@ -108,7 +108,8 @@ done
 | Accelerator | Platform | Expected time |
 |---|---|---|
 | KVM | Linux (native arch) | ~10s |
-| HVF | macOS bare-metal Apple Silicon | ~10s |
+| HVF | macOS Intel (x86_64 CHR) | ~10s |
+| — | macOS Apple Silicon: no HVF for CHR — aarch64 CHR needs AArch32, so `qemu.sh` uses TCG; x86_64 CHR is not viable | TCG, ~20–60s |
 | TCG | Any (cross-arch or software emulation) | 20–60s |
 | TCG aarch64 on x86_64 | Cross-arch | ~20s |
 | TCG macOS GitHub runner | GitHub Actions `macos-15` | ~45s |
